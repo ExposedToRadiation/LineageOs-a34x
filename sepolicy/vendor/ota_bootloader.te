@@ -1,0 +1,29 @@
+# The A34x recovery updater does not run as update_engine or postinstall.
+# Retain existing read access without raw block ioctls (including BLKROSET).
+allow update_engine {
+    preloader_block_device
+    bootdevice_block_device
+    lk_block_device
+}:blk_file { getattr open read lock map watch watch_reads };
+allow postinstall {
+    preloader_block_device
+    postinstall_block_device
+}:blk_file { getattr open read lock map watch watch_reads };
+
+# The preloader_raw aliases are created by init, not by the A/B updater.
+allow update_engine postinstall_block_device:dir { open search lock };
+allow update_engine postinstall_block_device:lnk_file r_file_perms;
+
+# Fail the build if a future policy change reintroduces these permissions.
+neverallow { update_engine postinstall } {
+    preloader_block_device
+    bootdevice_block_device
+    lk_block_device
+    postinstall_block_device
+}:blk_file { write append ioctl };
+neverallow { update_engine postinstall } postinstall_block_device:dir {
+    write add_name remove_name
+};
+neverallow { update_engine postinstall } postinstall_block_device:lnk_file {
+    create write append setattr unlink rename
+};

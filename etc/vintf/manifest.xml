@@ -6,11 +6,32 @@
     </hal>
     <hal format="aidl">
         <name>android.hardware.gnss</name>
+        <version>4</version>
         <fqname>IGnss/default</fqname>
     </hal>
-l
+    <hal format="aidl">
+        <name>android.hardware.security.keymint</name>
+        <version>1</version>
+        <fqname>IKeyMintDevice/default</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>android.hardware.security.keymint</name>
+        <version>1</version>
+        <fqname>IRemotelyProvisionedComponent/default</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>android.hardware.security.secureclock</name>
+        <version>1</version>
+        <fqname>ISecureClock/default</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>android.hardware.security.sharedsecret</name>
+        <version>1</version>
+        <fqname>ISharedSecret/default</fqname>
+    </hal>
     <hal format="aidl">
         <name>android.hardware.soundtrigger3</name>
+        <version>2</version>
         <fqname>ISoundTriggerHw/default</fqname>
     </hal>
     <hal format="aidl">
@@ -71,10 +92,12 @@ l
     </hal>
     <hal format="aidl">
         <name>vendor.mediatek.hardware.pq_aidl</name>
+        <version>7</version>
         <fqname>IPictureQuality_AIDL/default</fqname>
     </hal>
     <hal format="aidl">
         <name>vendor.samsung.hardware.gnss</name>
+        <version>4</version>
         <fqname>ISehGnss/default</fqname>
     </hal>
     <hal format="aidl">

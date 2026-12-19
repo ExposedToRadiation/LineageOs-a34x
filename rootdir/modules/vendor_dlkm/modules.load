@@ -92,7 +92,6 @@ mtk-btcvsd.ko
 arm_dsu_pmu.ko
 cpufreq_sugov_ext.ko
 scheduler.ko
-mtk_em.ko
 cpuqos_ext.ko
 eas_ext.ko
 uload_ind.ko
@@ -179,7 +178,6 @@ goodix_ts_berlin.ko
 cpufreq_limit.ko
 hall_ic.ko
 hall_ic_notifier.ko
-sec_mm.ko
 sec_mm.ko
 input_booster_lkm.ko
 sec_pm_debug.ko

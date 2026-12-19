@@ -69,7 +69,7 @@ on early-init
     exec_start apexd-bootstrap
 
     # Generate linker config based on apex mounted in bootstrap namespace
-    update_linker_config
+    perform_apex_config
 
     # force on usb
     # write /sys/class/udc/musb-hdrc/device/cmode 3
@@ -261,10 +261,6 @@ sysclktz 0
     class_stop charger
     trigger late-init
 
-# Load properties from /system/ + /factory after fs mount.
-    on load_system_props_action
-    load_system_props
-
     on load_persist_props_action
     load_persist_props
     start logd
@@ -284,11 +280,6 @@ on firmware_mounts_complete
     # while /data is optional.
     trigger fs
     trigger post-fs
-
-    # Load properties from /system/ + /factory after fs mount. Place
-    # this in another action so that the load will be scheduled after the prior
-    # issued fs triggers have completed.
-    trigger load_system_props_action
 
     # Mount fstab in init.{$device}.rc by mount_all with '--late' parameter
     # to only mount entries with 'latemount'. This is needed if '--early' is
@@ -436,7 +427,7 @@ on late-fs
 
 on post-fs-data
     write /proc/bootprof "INIT:post-fs-data"
-    wait_for_prop vendor.all.modules.ready 1
+    wait_for_prop init.svc.insmod_sh stopped
     write /proc/bootprof "modprobe: Load_Module_DONE"
 
 	#Thermal
@@ -690,9 +681,6 @@ service console /system/bin/sh
     user shell
     group shell log readproc
     seclabel u:r:shell:s0
-
-on property:sys.powerctl=*
-    powerctl ${sys.powerctl}
 
 #Log too much setting
 on property:ro.vendor.mtklog_internal=1

@@ -1,0 +1,4 @@
+# Local build artifacts and release assets belong outside the source history.
+*.zip
+*.log
+out/

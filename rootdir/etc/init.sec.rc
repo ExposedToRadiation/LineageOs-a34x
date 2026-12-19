@@ -10,10 +10,6 @@ on post-fs
     # We restorecon /mnt/vendor/persist to set SEPolicy label.
     restorecon /mnt/vendor/persist
 
-# For SEC persist service
-    mkdir /mnt/vendor/efs 0700 system system
-    restorecon /mnt/vendor/efs
-
 on post-fs-data
     # Create /data/vendor/key_provisioning dir and get proper encryption policy installed
     # Key Installation

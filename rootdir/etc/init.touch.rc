@@ -1,0 +1,4 @@
+# These are the two touch modules shipped in the A34x DYG1 vendor_dlkm.
+on init
+    exec_background u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d \
+        /vendor/lib/modules tui-common.ko gt9896s.ko

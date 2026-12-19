@@ -1,0 +1,3 @@
+# Legacy Samsung system properties belong to system_ext, outside the vendor namespace.
+ro.multisim.simslotcount       u:object_r:radio_prop:s0 exact int
+ro.multisim.default_network    u:object_r:radio_prop:s0 exact string

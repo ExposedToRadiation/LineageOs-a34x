@@ -109,11 +109,8 @@ on init
     start hidl_memory
 
 
-# Load properties from /system/ + /factory after fs mount.
+# Android init loads system properties itself.
 on load_system_props_action
-    load_system_props
-
-
     # avoid no log in meta mode due to logd-reinit
     stop keyinstall-1-0
     start keyinstall-1-0
@@ -198,7 +195,7 @@ on late-fs
 
 on post-fs-data
     write /proc/bootprof "INIT:post-fs-data"
-    wait_for_prop vendor.all.modules.ready 1
+    wait_for_prop init.svc.insmod_sh stopped
     write /proc/bootprof "modprobe: Load_Module_DONE"
     #Thermal
     mkdir /data/.tp/ 0775 system system
@@ -294,15 +291,6 @@ service factory_no_image /vendor/bin/factory
     group radio system wifi media gps audio bluetooth wakelock nfc
     capabilities BLOCK_SUSPEND NET_RAW NET_ADMIN SYS_ADMIN SYS_BOOT
     socket factory-atci stream 660 radio system	
-
-service atcid-daemon-u /vendor/bin/atcid
-    interface vendor.mediatek.hardware.atci@1.0::IAtcid default
-    class hal
-    class core
-    socket adb_atci_socket stream 660 radio system
-    user root
-    group radio system
-    oneshot
 
 service fuelgauged /vendor/bin/fuelgauged
     class main

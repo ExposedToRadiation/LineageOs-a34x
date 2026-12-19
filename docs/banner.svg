@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+<title id="title">a34x experimental port</title><desc id="desc">Colorful abstract banner for an unofficial LineageOS device tree</desc>
+<rect width="1200" height="320" rx="48" fill="#211b34"/>
+<path d="M830 0h322a48 48 0 0 1 48 48v224a48 48 0 0 1-48 48H830c85-53 80-112 11-160S747 50 830 0" fill="#bba9fa"/>
+<circle cx="1033" cy="160" r="104" fill="#f8b8c8"/>
+<path d="M1001 64h64v63h63v65h-63v64h-64v-64h-64v-65h64z" fill="#634b85"/>
+<rect x="65" y="60" width="216" height="35" rx="17.5" fill="#e9defe"/>
+<text x="86" y="84" fill="#3d3256" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="2">UNOFFICIAL PORT</text>
+<text x="62" y="191" fill="#f5edff" font-family="Arial,sans-serif" font-size="94" font-weight="700" letter-spacing="-4">a34x</text>
+<text x="67" y="240" fill="#d2c4e5" font-family="Arial,sans-serif" font-size="25">LineageOS 23.2 · experimental</text>
+<rect x="68" y="265" width="54" height="7" rx="3.5" fill="#f8b8c8"/><rect x="131" y="265" width="25" height="7" rx="3.5" fill="#bba9fa"/>
+</svg>

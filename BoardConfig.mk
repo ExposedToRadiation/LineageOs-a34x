@@ -8,9 +8,7 @@ DEVICE_PATH := device/samsung/a34x
 
 AB_OTA_UPDATER := false
 
-ALLOW_MISSING_DEPENDENCIES := true
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
-BUILD_BROKEN_ENFORCE_VINTF_MANIFEST := true
 
 # Architecture
 TARGET_ARCH := arm64
@@ -29,6 +27,7 @@ TARGET_2ND_CPU_VARIANT_RUNTIME := cortex-a55
 
 # Bootloader
 BOARD_VENDOR := samsung
+BOARD_SHIPPING_API_LEVEL := 30
 TARGET_SOC := mt6877
 TARGET_BOOTLOADER_BOARD_NAME := a34x
 TARGET_BOARD_PLATFORM := $(TARGET_SOC)
@@ -48,7 +47,6 @@ BOARD_BOOT_HEADER_VERSION := 4
 BOARD_INIT_BOOT_HEADER_VERSION := 4
 BOARD_KERNEL_BASE := 0x40078000
 BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2 loop.max_part=7
-BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 BOARD_KERNEL_PAGESIZE := 4096
 BOARD_KERNEL_IMAGE_NAME := Image
 TARGET_KERNEL_CONFIG := a34x_defconfig
@@ -65,22 +63,21 @@ TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilts/dtb.img
 BOARD_PREBUILT_RECOVERY_DTB := $(DEVICE_PATH)/prebuilts/recovery_dtb.img
 BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilts/dtbo.img
 BOARD_PREBUILT_RECOVERY_DTBOIMAGE := $(DEVICE_PATH)/prebuilts/recovery_dtbo.img
-BOARD_PREBUILT_INIT_BOOTIMAGE := $(DEVICE_PATH)/prebuilts/init_boot.img
+BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
 BOARD_MKBOOTIMG_ARGS := \
-    --base=0x40078000
+    --base=0x40078000 \
     --ramdisk_offset=0x11088000 \
     --second_offset=0xbff88000 \
     --dtb_offset=0x07c08000 \
-    --os_version=15.0.0 \
     --tags_offset=0x07c08000 \
+    --board=SRPVL02A010 \
     --header_version=4 \
     --dtb=$(TARGET_PREBUILT_DTB)
 BOARD_RECOVERY_MKBOOTIMG_ARGS := \
-    --base=0x40078000
+    --base=0x40078000 \
     --ramdisk_offset=0x11088000 \
     --second_offset=0xbff88000 \
     --dtb_offset=0x07c08000 \
-    --os_version=15.0.0 \
     --tags_offset=0x07c08000 \
     --board=SRPVL02A010 \
     --header_version=2 \
@@ -98,23 +95,22 @@ BOARD_SUPPRESS_SECURE_ERASE := true
 # Partitions
 BOARD_FLASH_BLOCK_SIZE := 262144 # (BOARD_KERNEL_PAGESIZE * 64)
 BOARD_BOOTIMAGE_PARTITION_SIZE := 33554432
-BOARD_DTBO_PARTITION_SIZE := 299008
-BOARD_DTBOIMG_PARTITION_SIZE := 299008
+BOARD_DTBO_PARTITION_SIZE := 8388608
+BOARD_DTBOIMG_PARTITION_SIZE := 8388608
 BOARD_RECOVERYIMAGE_PARTITION_SIZE := 67108864
 BOARD_INIT_BOOT_IMAGE_PARTITION_SIZE := 8388608
 BOARD_VENDOR_BOOTIMAGE_PARTITION_SIZE := 67108864
-BOARD_SUPER_PARTITION_SIZE := 9126805504 # TODO: Fix hardcoded value
-BOARD_SUPER_PARTITION_GROUPS := samsung_dynamic_partitions
-BOARD_SAMSUNG_DYNAMIC_PARTITIONS_PARTITION_LIST := odm product system system_ext vendor system_dlkm vendor_dlkm odm_dlkm
-BOARD_SAMSUNG_DYNAMIC_PARTITIONS_SIZE := 9122611200 # TODO: Fix hardcoded value
+BOARD_SUPER_PARTITION_SIZE := 11744051200
+BOARD_SUPER_PARTITION_GROUPS := main
+BOARD_MAIN_PARTITION_LIST := odm product system system_ext vendor system_dlkm vendor_dlkm odm_dlkm
+BOARD_MAIN_SIZE := 11739856896
 
 BOARD_BUILD_VENDOR_RAMDISK_IMAGE := true
-BOARD_USES_SYSTEM_DLKM_PARTITION := true
-BOARD_USES_VENDOR_DLKM_PARTITION := true
+BOARD_RAMDISK_USE_LZ4 := true
 BOARD_USES_METADATA_PARTITION := true
 BOARD_USES_PRODUCTIMAGE := true
-BOARD_BUILD_SYSTEM_DLKM_IMAGE := false
 
+BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := erofs
@@ -152,33 +148,32 @@ TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
 TARGET_USES_MKE2FS := true
 
-# Security patch level
-BOOT_SECURITY_PATCH := 2026-01-01
-VENDOR_SECURITY_PATCH := $(BOOT_SECURITY_PATCH)
+# DYG1 prebuilt kernel set (init_boot header 2025-07) and DYG1 vendor.
+# Keep both independent of the framework SPL and of the running custom kernel.
+BOOT_SECURITY_PATCH := 2025-07-01
+VENDOR_SECURITY_PATCH := 2025-07-01
+# Samsung's DYG1 headers carry a version. Use the same month as the AVB
+# boot properties for all three images built with this kernel.
+BOARD_MKBOOTIMG_OS_PATCH_LEVEL := $(BOOT_SECURITY_PATCH)
 
 # Verified Boot
+# Include the boot hash directly in vbmeta. Location 0 is reserved for vbmeta itself.
 BOARD_AVB_ENABLE := true
-BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
-BOARD_AVB_BOOT_ALGORITHM := SHA256_RSA4096
-BOARD_AVB_BOOT_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
-BOARD_AVB_BOOT_ROLLBACK_INDEX := 0
-BOARD_AVB_BOOT_ROLLBACK_INDEX_LOCATION := 0
+# Keep the root and all signed children on the same explicitly selected key.
+BOARD_AVB_ALGORITHM := SHA256_RSA4096
+BOARD_AVB_KEY_PATH := $(or $(strip $(A34X_AVB_KEY_PATH)),external/avb/test/data/testkey_rsa4096.pem)
 BOARD_AVB_RECOVERY_ALGORITHM := SHA256_RSA4096
-BOARD_AVB_RECOVERY_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
+BOARD_AVB_RECOVERY_KEY_PATH := $(BOARD_AVB_KEY_PATH)
 BOARD_AVB_RECOVERY_ROLLBACK_INDEX := 0
 BOARD_AVB_RECOVERY_ROLLBACK_INDEX_LOCATION := 1
-BOARD_AVB_VBMETA_SYSTEM := product system system_ext
+# All eight logical partitions have descriptors in vbmeta_system on this A34x.
+BOARD_AVB_VBMETA_SYSTEM := $(BOARD_MAIN_PARTITION_LIST)
 BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := SHA256_RSA4096
-BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
+BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := $(BOARD_AVB_KEY_PATH)
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := 0
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
-BOARD_AVB_VBMETA_VENDOR := odm vendor system_dlkm vendor_dlkm odm_dlkm
-BOARD_AVB_VBMETA_VENDOR_ALGORITHM := SHA256_RSA4096
-BOARD_AVB_VBMETA_VENDOR_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
-BOARD_AVB_VBMETA_VENDOR_ROLLBACK_INDEX := 0
-BOARD_AVB_VBMETA_VENDOR_ROLLBACK_INDEX_LOCATION := 3
 BOARD_AVB_INIT_BOOT_ALGORITHM := SHA256_RSA4096
-BOARD_AVB_INIT_BOOT_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
+BOARD_AVB_INIT_BOOT_KEY_PATH := $(BOARD_AVB_KEY_PATH)
 BOARD_AVB_INIT_BOOT_ROLLBACK_INDEX := 0
 BOARD_AVB_INIT_BOOT_ROLLBACK_INDEX_LOCATION := 4
 
@@ -218,13 +213,16 @@ WIFI_MULTIPLE_VENDOR_HALS := true
 # Charger
 BOARD_CHARGER_ENABLE_SUSPEND := true
 
-# Sepolicy
+# Samsung Lights HAL
+$(call soong_config_set,samsungVars,target_specific_header_path,$(DEVICE_PATH)/include)
+
+# SELinux
+# This non-A/B target installs full OTAs from recovery.
+BOARD_SEPOLICY_M4DEFS += A34X_RESTRICT_BOOTLOADER_WRITES=1
 include device/mediatek/sepolicy_vndr/SEPolicy.mk
-BOARD_SEPOLICY_DIRS += \
-    hardware/mediatek/sepolicy/bsp/vendor \
-    hardware/samsung/sepolicy/common \
-    hardware/samsung/sepolicy/mtk \
-    device/samsung/a34x/sepolicy/vendor
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/radio/vendor
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/radio/private
 
 TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/etc/config.fs
 
@@ -240,14 +238,20 @@ ODM_MANIFEST_SS_FILES := $(DEVICE_PATH)/etc/vintf/odm/manifest_ss.xml
 ODM_MANIFEST_TSTS_FILES := $(DEVICE_PATH)/etc/vintf/odm/manifest_tsts.xml
 
 # Modules
+# Preserve the signatures of the prebuilt kernel modules.
+BOARD_DO_NOT_STRIP_RECOVERY_MODULES := true
+BOARD_DO_NOT_STRIP_VENDOR_MODULES := true
+BOARD_DO_NOT_STRIP_VENDOR_RAMDISK_MODULES := true
 BOARD_RECOVERY_KERNEL_MODULES += $(wildcard $(DEVICE_PATH)/rootdir/modules/recovery/*.ko)
-BOARD_VENDOR_KERNEL_MODULES += $(wildcard $(DEVICE_PATH)/rootdir/modules/vendor_dlkm/*.ko)
+# mtk_em requires calc_eff_hook, absent from DYG1 and all shipped modules.
+BOARD_VENDOR_KERNEL_MODULES += $(filter-out $(DEVICE_PATH)/rootdir/modules/vendor_dlkm/mtk_em.ko,$(wildcard $(DEVICE_PATH)/rootdir/modules/vendor_dlkm/*.ko))
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES += $(wildcard $(DEVICE_PATH)/rootdir/modules/vendor_boot/*.ko)
-BOARD_SYSTEM_DLKM_KERNEL_MODULES += $(wildcard $(DEVICE_PATH)/rootdir/modules/system_dlkm/*.ko)
+BOARD_SYSTEM_KERNEL_MODULES += $(wildcard $(DEVICE_PATH)/rootdir/modules/system_dlkm/*.ko)
 BOARD_RECOVERY_KERNEL_MODULES_LOAD := $(shell cat $(DEVICE_PATH)/rootdir/modules/recovery/modules.load.recovery)
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(shell cat $(DEVICE_PATH)/rootdir/modules/vendor_dlkm/modules.load)
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(shell cat $(DEVICE_PATH)/rootdir/modules/vendor_boot/modules.load.recovery)
-BOARD_SYSTEM_DLKM_KERNEL_MODULES_LOAD := $(shell cat $(DEVICE_PATH)/rootdir/modules/system_dlkm/modules.load)
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(shell cat $(DEVICE_PATH)/rootdir/modules/vendor_boot/modules.load)
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(shell cat $(DEVICE_PATH)/rootdir/modules/vendor_boot/modules.load.recovery)
+BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(shell cat $(DEVICE_PATH)/rootdir/modules/system_dlkm/modules.load)
 
 # Maintainer
 PRODUCT_MAINTAINER := SavedByLight

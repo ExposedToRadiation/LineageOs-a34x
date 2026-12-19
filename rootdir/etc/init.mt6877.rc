@@ -4,14 +4,7 @@ import ${ro.vendor.rc}init.connectivity.rc
 import ${ro.vendor.rc}init.mt6877.usb.rc
 import ${ro.vendor.rc}init.audio.samsung.rc
 import /vendor/etc/init/hw/init.project.rc
-import /system_ext/etc/init/hw/init.aee.rc
-import /FWUpgradeInit.rc
 import /vendor/etc/init/hw/init.aee.rc
-import ${ro.vendor.rc}init.volte.rc
-import ${ro.vendor.rc}init.mal.rc
-import ${ro.vendor.rc}${ro.vendor.init.sensor.rc}
-import /vendor/etc/init/hw/init.stnfc.rc
-import /system/etc/init/hw/init.stnfc.rc
 import ${ro.vendor.rc}init.cgroup.rc
 
 # init.modem.rc must be the LAST rc file because vold.post_fs_data_done is set in it
@@ -20,9 +13,8 @@ import ${ro.vendor.rc}init.modem.rc
 
 on early-init
     write /proc/bootprof "INIT:early-init"
+    # Create only the mount point. Preserve DYG1 ownership and labels after mount.
     mkdir /mnt/vendor/efs 0771 radio system
-    # initialize vendor.all.modules.ready to 1 here to prevent NOT GKI project blocked
-    setprop vendor.all.modules.ready 1
     # boot perf. tune
     write /proc/perfmgr/boost_ctrl/cpu_ctrl/boot_freq "0 0 0 0"
     write /sys/devices/platform/boot_dramboost/dramboost/dramboost 1
@@ -86,7 +78,6 @@ on charger
     chmod 0660 /dev/spm
     chown system system /dev/spm
     start spm_script
-    chmod 0666 /dev/kmsg
     chmod 0775 /mnt/vendor
     mkdir /mnt/vendor/nvcfg
     mount ext4 /dev/block/by-name/nvcfg /mnt/vendor/nvcfg rw wait
@@ -142,7 +133,6 @@ on fs
     wait /dev/block/by-name/sec_efs
     mount ext4 /dev/block/by-name/sec_efs /efs nosuid nodev noatime noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic
 
-    exec /system/bin/tune2fs -O has_journal -u 10010 -r 4096 /dev/block/by-name/userdata
     write /sys/kernel/tracing/trace_marker "E"
     write /proc/bootprof "INIT:Mount_END"
 
@@ -221,7 +211,8 @@ on post-fs
 
 on post-fs-data
     write /proc/bootprof "INIT:post-fs-data"
-    wait_for_prop vendor.all.modules.ready 1
+    # Wait for completion even if a driver failed. Only success sets ready=1.
+    wait_for_prop init.svc.insmod_sh stopped
     write /proc/bootprof "modprobe: Load_Module_DONE"
 
     # boot time fs tune
@@ -296,11 +287,6 @@ on post-fs-data
     mkdir /data/vendor/flicker
     chown root system /data/vendor/flicker
     chmod 0771 /data/vendor/flicker
-
-    #Add /mnt/vendor/efs mount point
-    chown radio system /mnt/vendor/efs
-    chmod 0771 /mnt/vendor/efs
-    restorecon_recursive /mnt/vendor/efs
 
     # Set SELinux security contexts on upgrade or policy update.
     restorecon_recursive /mnt/vendor/nvdata
@@ -1372,5 +1358,3 @@ service pageboostd /system/bin/pageboostd
     group system mount radio net_bt sdcard_rw shell media media_rw
     socket pageboostd seqpacket 0660 system system
     disabled
-
-

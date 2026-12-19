@@ -1,0 +1,25 @@
+# Only the RIL needs the Samsung transport. CCCI has its own MTK labels.
+type vendor_ssipc_device, dev_type;
+allow rild vendor_ssipc_device:chr_file { getattr open read write ioctl };
+
+# Samsung init.vendor.rilcommon.rc runs SimConfig and NetworkConfig as radio.
+type vendor_secril_config_svc, domain;
+type vendor_secril_config_svc_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_secril_config_svc)
+
+# As in Samsung's policy, the helper sets persist.radio.multisim.config.
+# AOSP restricts radio_control_prop setters and grants EFS access to this HAL.
+hal_server_domain(vendor_secril_config_svc, hal_telephony)
+allow vendor_secril_config_svc mnt_vendor_file:dir search;
+get_prop(vendor_secril_config_svc, exported_system_prop)
+
+vendor_internal_prop(vendor_radio_prop)
+set_prop(vendor_secril_config_svc, vendor_radio_prop)
+get_prop(rild, vendor_radio_prop)
+get_prop(vendor_init, vendor_radio_prop)
+
+# Keep the Samsung RIL's data separate from other vendor daemons.
+type vendor_radio_data_file, file_type, data_file_type;
+allow rild vendor_radio_data_file:dir rw_dir_perms;
+allow rild vendor_radio_data_file:file create_file_perms;
+allow rild mnt_vendor_file:dir search;

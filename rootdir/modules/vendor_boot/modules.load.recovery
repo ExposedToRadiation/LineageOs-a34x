@@ -195,7 +195,6 @@ sec_input_notifier.ko
 fingerprint.ko
 fingerprint_sysfs.ko
 sec_mm.ko
-sec_mm.ko
 vibrator_vib_info.ko
 sec_vibrator.ko
 isa1000_vibrator.ko

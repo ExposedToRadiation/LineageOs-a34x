@@ -1,0 +1,6 @@
+/(vendor|system/vendor)/bin/secril_config_svc    u:object_r:vendor_secril_config_svc_exec:s0
+/data/vendor/secradio(/.*)?                      u:object_r:vendor_radio_data_file:s0
+
+# Samsung IPC endpoints used by libsec-ril on the two A346E slots.
+/dev/umts_ipc[01]                                u:object_r:vendor_ssipc_device:s0
+/dev/umts_boot0                                  u:object_r:vendor_ssipc_device:s0

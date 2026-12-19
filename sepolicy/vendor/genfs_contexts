@@ -1,0 +1,2 @@
+genfscon sysfs /devices/platform/panel/panel_drv/backlight/panel/brightness u:object_r:sysfs_leds:s0
+genfscon sysfs /devices/platform/panel/panel_drv/backlight/panel/max_brightness u:object_r:sysfs_leds:s0

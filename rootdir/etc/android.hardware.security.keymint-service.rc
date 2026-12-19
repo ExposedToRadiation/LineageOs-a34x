@@ -1,0 +1,8 @@
+service vendor.keymint-default /vendor/bin/hw/android.hardware.security.keymint-service.a34x
+    class early_hal
+    user system
+    group system drmrpc
+
+# Leave existing EFS provisioning files and permissions untouched.
+on post-fs-data
+    mkdir /data/vendor/keymaster 0775 system system

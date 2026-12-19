@@ -1318,7 +1318,6 @@ vendor/etc/gnss/mnl.prop
 vendor/etc/gnss/mpe.conf
 
 # Light
-vendor/bin/hw/android.hardware.lights-service.samsung
 vendor/lib/hw/lights.mt6877.so
 vendor/lib64/hw/lights.mt6877.so
 
@@ -1753,13 +1752,9 @@ vendor/etc/init/init.ss_cccimdinit.rc
 vendor/etc/init/init.thermal.rc
 vendor/etc/init/init.thermal_manager.rc
 vendor/etc/init/init.thermalloadalgod.rc
-vendor/etc/init/init.touch.rc
-vendor/etc/init/init.vendor.onebinary.rc
-vendor/etc/init/init.vendor.rilcommon.rc
 vendor/etc/init/init.vendor.sysfw.rc
 vendor/etc/init/init.wlan_drv.rc
 vendor/etc/init/ipsec_mon.rc
-vendor/etc/init/lights-sec.rc
 vendor/etc/init/loghidlvendorservice.rc
 vendor/etc/init/md_monitor.rc
 vendor/etc/init/memtrack-mediatek.rc
@@ -2010,7 +2005,6 @@ vendor/etc/vintf/manifest/dumpstate-default.xml
 vendor/etc/vintf/manifest/engmode_manifest.xml
 vendor/etc/vintf/manifest/face-default-sec.xml
 vendor/etc/vintf/manifest/hyper-default-sec.xml
-vendor/etc/vintf/manifest/lights-sec.xml
 vendor/etc/vintf/manifest/manifest_allocator.xml
 vendor/etc/vintf/manifest/manifest_apuware_apusys_aidl.xml
 vendor/etc/vintf/manifest/manifest_apuware_utils_aidl.xml
@@ -2090,7 +2084,6 @@ vendor/etc/ecc_list_OP236.xml
 vendor/etc/ecc_list_preference.xml
 vendor/etc/factory.ini
 vendor/etc/floating_feature.xml
-vendor/etc/fstab.emmc
 vendor/etc/fstab.enableswap
 vendor/etc/fstab.mt6877
 vendor/etc/fstab.ramplus

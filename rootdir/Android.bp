@@ -23,12 +23,6 @@ sh_binary {
     vendor: true,
 }
 
-sh_binary {
-    name: "install-recovery.sh",
-    src: "bin/install-recovery.sh",
-    vendor: true,
-}
-
 // Init configuration files
 prebuilt_etc {
     name: "factory_init.connectivity.common.rc",
@@ -115,7 +109,8 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "init.mt6877.usb.rc",
+    name: "a34x.init.mt6877.usb.rc",
+    filename_from_src: true,
     src: "etc/init.mt6877.usb.rc",
     sub_dir: "init/hw",
     vendor: true,
@@ -195,11 +190,5 @@ prebuilt_etc {
     name: "multi_init.rc",
     src: "etc/multi_init.rc",
     sub_dir: "init/hw",
-    vendor: true,
-}
-
-prebuilt_etc {
-    name: "ueventd.rc",
-    src: "etc/ueventd.rc",
     vendor: true,
 }
