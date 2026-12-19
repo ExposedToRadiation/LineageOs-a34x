@@ -66,7 +66,7 @@ mka bacon
 ## Авторы и благодарности
 
 - [A34-PeaceZone](https://github.com/A34-PeaceZone/android_device_samsung_a34x-e) — исходное дерево устройства; vendor tree также взят из этого проекта.
-- [OpenAI Codex (@codex)](https://github.com/codex) — ИИ-контрибьютор, участвовавший в разработке порта и подготовке репозитория. [История отмеченных коммитов Codex](https://github.com/ExposedToRadiation/LineageOs-a34x/commits?author=codex).
+- **OpenAI Codex** — участник разработки и подготовки репозитория.
 - Большая часть кода этого порта написана с помощью нейросети; изменения требуют самостоятельной проверки и тестирования.
 - Спасибо LineageOS и всем авторам исходных компонентов.
 
