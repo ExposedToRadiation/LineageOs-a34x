@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/banner.svg" alt="a34x · an experimental LineageOS port" width="900">
+  <img src="docs/banner.png" alt="a34x · an experimental LineageOS port" width="900">
 
   **LineageOS 23.2 · Samsung Galaxy A34 5G · a34x**
 
