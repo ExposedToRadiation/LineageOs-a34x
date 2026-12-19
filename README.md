@@ -34,7 +34,7 @@ repo sync -c -j"$(nproc)"
 
 # Клонируйте ЭТО дерево устройства в device/samsung/a34x.
 # Например, после публикации вашей копии:
-git clone https://github.com/ExposedToRadiation/LineageOs-a34x
+git clone https://github.com/ExposedToRadiation/LineageOs-a34x device/samsung/a34x
 
 git clone -b A346EXXSADYG1 https://github.com/A34-PeaceZone/android_vendor_samsung_a34x-e vendor/samsung/a34x
 git clone -b lineage-23.2 https://github.com/LineageOS/android_device_mediatek_sepolicy_vndr device/mediatek/sepolicy_vndr
